@@ -16,8 +16,8 @@ importers:
         specifier: ^10.16.0
         version: 10.16.0
       eslint-config-etherpad:
-        specifier: ^5.0.3
-        version: 5.0.3(eslint@10.16.0)(typescript@6.0.3)
+        specifier: ^5.0.4
+        version: 5.0.4(eslint@10.16.0)(typescript@6.0.3)
       jsdom:
         specifier: ^31.0.1
         version: 31.0.1
@@ -520,8 +520,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-etherpad@5.0.3:
-    resolution: {integrity: sha512-vaCVWBrJMxdN47M8dqhppt4N1zavwKd0GanMkp8lt8PF/9gO3d7Lv1eSJIcafjZjzw6SbqbSFkvunwfp3uVuQQ==}
+  eslint-config-etherpad@5.0.4:
+    resolution: {integrity: sha512-4R1ayHPd2T+hbR6dMr5XMxGwBrefLqVCApst3ivejbFodOUbefxnzw53C1kXW9q1lkcxEErvVZbLkOlt9TR9Vw==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       eslint: ^8.57.0 || ^9.0.0 || ^10.0.0
@@ -2027,7 +2027,7 @@ snapshots:
       eslint: 10.16.0
       semver: 7.8.6
 
-  eslint-config-etherpad@5.0.3(eslint@10.16.0)(typescript@6.0.3):
+  eslint-config-etherpad@5.0.4(eslint@10.16.0)(typescript@6.0.3):
     dependencies:
       '@eslint/eslintrc': 3.3.7
       '@eslint/js': 9.39.5
