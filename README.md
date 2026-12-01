@@ -105,6 +105,7 @@ const {lineAttributeExport} = require('ep_plugin_helpers/attributes-server');
 
 const headingsExport = lineAttributeExport({
   attr: 'heading',
+  tags: ['h1', 'h2', 'h3', 'h4'],
   normalize: (v) => (v === 'h5' || v === 'h6') ? 'h4' : v,
   exportStyles: 'h1{font-size:2.5em}\nh2{font-size:1.8em}\n',
 });
@@ -114,7 +115,7 @@ exports.getLineHTMLForExport = headingsExport.getLineHTMLForExport;
 ```
 
 Available exports:
-- `lineAttributeExport(config)` — returns `stylesForExport`, `getLineHTMLForExport`
+- `lineAttributeExport(config)` — returns `stylesForExport`, `getLineHTMLForExport`. The line's attribute value is only exported when it (after `normalize`) is in `tags`. Without `tags`, the allow-list is `h1`–`h6`, `code`, `pre` and `blockquote`.
 - `inlineAttributeExport(config)` — returns `exportHtmlAdditionalTagsWithData`, `stylesForExport`, `getLineHTMLForExport`
 - `tagAttributeExport(config)` — returns `exportHtmlAdditionalTags`, `getLineHTMLForExport`
 
