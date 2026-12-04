@@ -27,10 +27,12 @@ const createLineAttributeExport = (config) => {
     }
     if (header) {
       if (normalize) header = normalize(header);
-      if (typeof header !== 'string' || !allowedTags.includes(header)) return;
+      // The line marker carries the attribute, so it is removed whether or
+      // not the value is exported.
       if (context.text.indexOf('*') === 0) {
         context.lineContent = context.lineContent.replace('*', '');
       }
+      if (typeof header !== 'string' || !allowedTags.includes(header)) return;
       const paragraph = context.lineContent.match(/<p([^>]+)?>/);
       if (paragraph) {
         context.lineContent = context.lineContent.replace('<p', `<${header} `);

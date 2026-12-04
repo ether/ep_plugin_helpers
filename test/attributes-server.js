@@ -66,10 +66,10 @@ describe('lineAttributeExport', () => {
       assert.strictEqual(await exp.getLineHTMLForExport('h', c), '<h4>hello</h4>');
     });
 
-    it('ignores a value that is not in tags', async () => {
+    it('ignores a value that is not in tags but drops the line marker', async () => {
       const c = ctx('h5x');
       assert.strictEqual(await exp.getLineHTMLForExport('h', c), undefined);
-      assert.strictEqual(c.lineContent, '*hello');
+      assert.strictEqual(c.lineContent, 'hello');
     });
 
     it('never emits markup from a crafted attribute value', async () => {
@@ -81,7 +81,7 @@ describe('lineAttributeExport', () => {
       ]) {
         const c = ctx(v);
         assert.strictEqual(await exp.getLineHTMLForExport('h', c), undefined, v);
-        assert.strictEqual(c.lineContent, '*hello', v);
+        assert.strictEqual(c.lineContent, 'hello', v);
       }
     });
   });
