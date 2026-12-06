@@ -3,8 +3,15 @@
 // Server-only export hooks for attributes. These require ep_etherpad-lite
 // modules and must NOT be imported from client-side code.
 
+// Used when a plugin calls lineAttributeExport() without `tags`.
+const DEFAULT_LINE_EXPORT_TAGS = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'code', 'pre', 'blockquote'];
+
 const createLineAttributeExport = (config) => {
   const {attr, normalize, exportStyles} = config;
+  // The attribute value comes from the pad's attribute pool, which any pad
+  // editor can set to an arbitrary string. It becomes a tag name in the
+  // exported HTML, so only values in this allow-list are ever emitted.
+  const allowedTags = Array.isArray(config.tags) ? config.tags : DEFAULT_LINE_EXPORT_TAGS;
 
   const stylesForExport = () => exportStyles || '';
 
@@ -20,9 +27,12 @@ const createLineAttributeExport = (config) => {
     }
     if (header) {
       if (normalize) header = normalize(header);
+      // The line marker carries the attribute, so it is removed whether or
+      // not the value is exported.
       if (context.text.indexOf('*') === 0) {
         context.lineContent = context.lineContent.replace('*', '');
       }
+      if (typeof header !== 'string' || !allowedTags.includes(header)) return;
       const paragraph = context.lineContent.match(/<p([^>]+)?>/);
       if (paragraph) {
         context.lineContent = context.lineContent.replace('<p', `<${header} `);
