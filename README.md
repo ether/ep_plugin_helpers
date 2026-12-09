@@ -460,6 +460,18 @@ Old function names still work as aliases:
 | `messageRelay` | `createMessageRelay` |
 | `logger` | `createLogger` |
 
+## Publishing your plugin
+
+Publishing to npm does not put a plugin in the Etherpad admin UI's plugin
+catalog. The catalog lists only the plugins named in
+[ether/plugin-list](https://github.com/ether/plugin-list). After the first
+npm release, open a pull request there that adds your package to
+`dependencies` in `package.json` with an exact version, such as
+`"ep_example": "1.2.3"`. Later releases are picked up automatically. Until it
+is listed, admins can still install your plugin by name with
+`pnpm run plugins i ep_example`. See
+[Getting your plugin listed](https://github.com/ether/etherpad/blob/develop/doc/plugins.md#getting-your-plugin-listed).
+
 ## License
 
 Apache-2.0
