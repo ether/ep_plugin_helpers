@@ -48,13 +48,23 @@ describe('socketOrigin (server)', () => {
     assert.strictEqual(sessionCalls, 0);
   });
 
-  it('copies the query-string cookie for node.js clients before loading the session', async () => {
-    let seen;
+  it('does not read cookies from the handshake query string', async () => {
+    let seen = 'not called';
     server._setCoreForTests({
       sessionMiddleware: (req, res, next) => { seen = req.headers.cookie; next(); },
       originMiddleware: (socket, next) => next(),
     });
     await run(fakeSocket({handshake: {query: {cookie: 'token=t.abc'}, auth: {}}}));
+    assert.strictEqual(seen, undefined);
+  });
+
+  it('passes the Cookie header through to the session middleware', async () => {
+    let seen;
+    server._setCoreForTests({
+      sessionMiddleware: (req, res, next) => { seen = req.headers.cookie; next(); },
+      originMiddleware: (socket, next) => next(),
+    });
+    await run(fakeSocket({request: {headers: {cookie: 'token=t.abc'}}}));
     assert.strictEqual(seen, 'token=t.abc');
   });
 

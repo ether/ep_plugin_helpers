@@ -72,11 +72,8 @@ const loadSession = (core, socket, next) => {
   if (!req || req.session != null) return next();
   const sessionMiddleware = sessionMiddlewareOf(core);
   if (!sessionMiddleware) return next();
-  if (req.headers && !req.headers.cookie && socket.handshake && socket.handshake.query) {
-    // socket.io-client on node.js doesn't support cookies, so it passes them
-    // via a query parameter (same fallback core uses).
-    req.headers.cookie = socket.handshake.query.cookie;
-  }
+  // Cookies are only read from the Cookie header, never from the query string:
+  // URLs end up in proxy and access logs.
   // Same as core's own namespaces: a session that cannot be loaded fails the
   // handshake. Log it. An exception thrown after the callback ran comes from
   // later middleware, so it is not reported as a session failure.
