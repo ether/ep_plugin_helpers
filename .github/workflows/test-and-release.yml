@@ -1,16 +1,26 @@
 name: Node.js Package
-on: [push]
+on:
+  push:
+  # Pull requests from forks get no push run in this repo, so CI runs on
+  # pull_request too. A same-repo branch already has its push run on the same
+  # commit, so the test jobs below skip themselves on its pull_request run.
+  # Never use pull_request_target here: it would run fork code with secrets.
+  pull_request:
 
+# Read-only by default, so test jobs (and fork code on pull_request) never get
+# a write token. The release job grants contents: write and id-token: write
+# itself for the reusable npmpublish workflow (OIDC trusted publishing).
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
   lint:
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
     uses: ./.github/workflows/lint.yml
     secrets: inherit
   test:
     name: test (Node ${{ matrix.node }})
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -37,12 +47,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
   release:
-    if: ${{ github.ref == 'refs/heads/main' }}
+    # Publish only from a push to the default branch, never from a pull request.
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     needs:
       - lint
       - test
     permissions:
-      contents: write
-      id-token: write
+      contents: write   # for the version bump push
+      id-token: write   # for npm OIDC trusted publishing
     uses: ./.github/workflows/npmpublish.yml
     secrets: inherit
